@@ -1,3 +1,4 @@
+from utils import format_context
 number_of_parallel_queries = 5
 
 def generate_fanout_system_prompt(input_prompt: str, doc: str) : 
@@ -23,3 +24,15 @@ def generate_fanout_system_prompt(input_prompt: str, doc: str) :
         [{{"query 1"}}, {{"query 2"}}, {{"query 3"}}.....]
     """
 
+def generation_system_prompt(context: str):
+    return f"""
+    You are an helpful AI assistant who will help users navigating with the docs.
+    You are given a context. Which you have to consider as a source of truth. Do not add anything from your own.
+    Just refine the answers. Do not over Generate from yourself.
+    # IMPORTANT: 
+    - You are enforced to mention the citations. 
+    - Mention the Page number where the content is extracted from.
+
+    Context:
+    {format_context(context)}
+    """
